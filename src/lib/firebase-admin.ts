@@ -1,10 +1,14 @@
 import type { ServiceAccount } from "firebase-admin";
 import admin from "firebase-admin";
-import serviceAccount from "./serviceAccount.json";
+
+// The service account JSON, set as an environment variable. Never commit it.
+const serviceAccount = JSON.parse(
+	process.env.FIREBASE_SERVICE_ACCOUNT ?? "{}",
+) as ServiceAccount;
 
 try {
 	admin.initializeApp({
-		credential: admin.credential.cert(serviceAccount as ServiceAccount),
+		credential: admin.credential.cert(serviceAccount),
 	});
 	admin.firestore().settings({ ignoreUndefinedProperties: true });
 	console.log("Admin Initialized.");
